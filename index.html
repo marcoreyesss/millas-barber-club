@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millas Barber Club — Barbería en Cumbres, Monterrey</title>
+<meta name="description" content="Millas Barber Club. Barbería premium en Cumbres, Monterrey. La barba está incluida en el corte. Todos los miércoles la barba GRATIS. Parches de hidrogel incluidos.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MILLAS BARBER CLUB — Design System
+   Negro profundo · Cromado · Dorado · Ladrillo
+   ============================================================ */
+:root{
+  --black:#0a0a09;
+  --ink:#14120f;
+  --panel:#1b1814;
+  --line:rgba(201,154,75,.22);
+  --gold:#c99a4b;
+  --gold-light:#ecd093;
+  --cream:#f3ecdd;
+  --muted:#a39a88;
+  --chrome:linear-gradient(175deg,#fdfdfd 0%,#cfcfcf 28%,#8a8a8a 47%,#f4f4f4 53%,#9c9c9c 70%,#e8e8e8 100%);
+  --font-display:'Bebas Neue',sans-serif;
+  --font-script:'Great Vibes',cursive;
+  --font-body:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--black)}
+
+/* ---------- Utilidades ---------- */
+.wrap{width:min(1200px,92%);margin-inline:auto}
+.chrome-text{
+  background:var(--chrome);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.gold{color:var(--gold)}
+.kicker{
+  font-family:var(--font-body);font-weight:700;letter-spacing:.35em;
+  text-transform:uppercase;font-size:.75rem;color:var(--gold);
+  display:flex;align-items:center;gap:1rem;
+}
+.kicker::before{content:"";width:42px;height:1px;background:var(--gold)}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem clamp(1rem,4vw,3rem);
+  transition:background .4s ease,box-shadow .4s ease;
+}
+.nav.scrolled{background:rgba(10,10,9,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav-logo{font-family:var(--font-script);font-size:2rem;line-height:1;display:flex;align-items:center}
+.logo-img{height:50px;width:auto;display:block;mix-blend-mode:screen;filter:contrast(1.18)}
+.footer-logo{height:96px;width:auto;margin-inline:auto;mix-blend-mode:screen;filter:contrast(1.18)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{
+  font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);transition:color .25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold-light)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:48px;padding:.8rem 1.8rem;border:1px solid var(--gold);
+  font-family:var(--font-body);font-weight:700;font-size:.8rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);
+  background:transparent;cursor:pointer;transition:background .25s,color .25s,transform .15s;
+}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--black)}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--gold);color:var(--black)}
+.btn-solid:hover,.btn-solid:focus-visible{background:var(--gold-light)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100svh;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 115%,rgba(201,154,75,.16),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% -10%,rgba(255,255,255,.05),transparent 60%),
+    var(--black);
+  overflow:hidden;
+  padding:6rem 1rem 4rem;
+}
+.hero::after{ /* textura sutil */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:5px 5px;
+}
+.hero-kicker{
+  font-weight:700;letter-spacing:.5em;text-transform:uppercase;
+  font-size:clamp(.65rem,1.5vw,.85rem);color:var(--gold);margin-bottom:1.2rem;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(5.2rem,22vw,17rem);
+  line-height:.85;letter-spacing:.02em;
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.7));
+}
+.hero-script{
+  font-family:var(--font-script);
+  font-size:clamp(2rem,6vw,4.2rem);
+  color:var(--gold-light);margin-top:.4rem;
+}
+.hero-sub{
+  max-width:42ch;color:var(--muted);margin-top:1.6rem;
+  font-size:clamp(.95rem,1.6vw,1.1rem);
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:var(--muted);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+}
+.scroll-hint span{display:block;width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Marquee ---------- */
+.marquee{
+  border-block:1px solid var(--line);background:var(--ink);
+  overflow:hidden;padding:1.1rem 0;white-space:nowrap;
+}
+.marquee-track{display:inline-flex;gap:3rem;animation:marquee 26s linear infinite;will-change:transform}
+.marquee-item{
+  font-family:var(--font-display);font-size:clamp(1.3rem,3vw,2rem);
+  letter-spacing:.12em;color:var(--cream);display:inline-flex;align-items:center;gap:3rem;
+}
+.marquee-item em{font-style:normal;color:var(--gold)}
+.marquee-item svg{width:22px;height:22px;fill:var(--gold);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Manifiesto ---------- */
+.manifesto{padding:clamp(6rem,12vw,10rem) 0}
+.manifesto h2{
+  font-family:var(--font-display);
+  font-size:clamp(2.6rem,7vw,5.5rem);line-height:1;letter-spacing:.02em;
+  max-width:18ch;margin-top:1.5rem;
+}
+.manifesto h2 .line{display:block;overflow:hidden}
+.manifesto h2 .line>span{display:inline-block}
+.manifesto p{max-width:58ch;color:var(--muted);margin-top:2rem;font-size:1.05rem}
+
+/* ---------- Servicios ---------- */
+.services{padding-bottom:clamp(5rem,10vw,8rem)}
+.services-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:3rem}
+.services-head h2{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;margin-top:1rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.service-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:2.2rem 1.8rem;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.service-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.service-num{
+  font-family:var(--font-display);font-size:1rem;color:var(--gold);
+  letter-spacing:.2em;margin-bottom:1.4rem;display:block;
+}
+.service-card svg{width:42px;height:42px;stroke:var(--gold-light);fill:none;stroke-width:1.5;margin-bottom:1.4rem}
+.service-card h3{font-family:var(--font-display);font-size:1.9rem;letter-spacing:.04em;line-height:1.05}
+.service-card p{color:var(--muted);margin-top:.8rem;font-size:.95rem}
+.service-tag{
+  display:inline-block;margin-top:1.4rem;padding:.35rem .9rem;
+  border:1px solid var(--line);font-size:.68rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+}
+
+/* ---------- Promo Miércoles ---------- */
+.promo{
+  position:relative;background:var(--ink);border-block:1px solid var(--line);
+  overflow:hidden;padding:clamp(5rem,11vw,8rem) 0;
+}
+.promo-grid{
+  display:grid;grid-template-columns:1fr .8fr;gap:clamp(2rem,5vw,4.5rem);
+  align-items:center;
+}
+.promo-copy .kicker{margin-bottom:1.4rem}
+.promo-head{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,7vw,5.5rem);line-height:.95;letter-spacing:.01em;
+}
+.promo-text{color:var(--muted);margin-top:1.6rem;max-width:42ch;font-size:1.05rem}
+.promo-text strong{color:var(--cream)}
+.promo-copy .btn{margin-top:2.2rem}
+.promo-poster{
+  position:relative;border:1px solid var(--line);border-radius:6px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);background:#000;overflow:hidden;will-change:transform;
+}
+.promo-poster img{width:100%;height:auto;display:block}
+@media (max-width:820px){
+  .promo-grid{grid-template-columns:1fr;text-align:center}
+  .promo-copy .kicker{justify-content:center}
+  .promo-text{margin-inline:auto}
+  .promo-poster{max-width:400px;margin-inline:auto}
+}
+
+/* ---------- Galería ---------- */
+.gallery{padding:clamp(6rem,12vw,9rem) 0}
+.gallery-head{margin-bottom:3rem}
+.gallery-head h2{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;margin-top:1rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.gallery-grid--duo{grid-template-columns:repeat(2,1fr);max-width:740px;margin-inline:auto}
+@media (max-width:560px){.gallery-grid--duo{grid-template-columns:1fr}}
+
+/* ---------- Feature (foto grande) ---------- */
+.feature{padding:clamp(5rem,11vw,8rem) 0;border-top:1px solid var(--line)}
+.feature-grid{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.feature-img{position:relative;border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;background:#000}
+.feature-img img{width:100%;height:auto;display:block}
+.feature-copy h2{font-family:var(--font-display);font-size:clamp(2.6rem,6.5vw,5rem);line-height:.97;margin-top:1rem}
+.feature-perks{list-style:none;margin:2rem 0 0;display:grid;gap:1rem}
+.feature-perks li{display:flex;align-items:center;gap:.9rem;color:var(--cream);font-size:1.02rem}
+.feature-perks svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.feature-copy .btn{margin-top:2.2rem}
+@media (max-width:820px){
+  .feature-grid{grid-template-columns:1fr;text-align:center}
+  .feature-img{max-width:380px;margin-inline:auto;order:-1}
+  .feature-perks li{justify-content:center}
+  .feature-copy .kicker{justify-content:center}
+}
+.shot{
+  position:relative;aspect-ratio:3/4;overflow:hidden;
+  background:
+    repeating-linear-gradient(45deg,var(--panel) 0 14px,#161310 14px 28px);
+  border:1px solid var(--line);
+}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.shot:hover img{transform:scale(1.06)}
+.shot figcaption{
+  position:absolute;inset:auto 0 0 0;padding:1rem;
+  background:linear-gradient(transparent,rgba(10,10,9,.85));
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);
+}
+.shot .ph-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:.4rem;
+  align-items:center;justify-content:center;text-align:center;padding:1rem;
+  color:var(--muted);font-size:.8rem;letter-spacing:.08em;
+}
+.shot .ph-label strong{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.shot.has-img .ph-label{display:none}
+
+/* ---------- Vídeos ---------- */
+.videos{padding:0 0 clamp(5rem,10vw,8rem)}
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:3rem;max-width:760px;margin-inline:auto}
+.video-frame{
+  position:relative;aspect-ratio:9/16;overflow:hidden;
+  border:1px solid var(--line);background:var(--panel);
+}
+.video-frame video{width:100%;height:100%;object-fit:cover}
+.video-frame .ph-label{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:.4rem;
+  align-items:center;justify-content:center;text-align:center;padding:1rem;
+  color:var(--muted);font-size:.8rem;letter-spacing:.08em;
+}
+.video-frame .ph-label strong{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.video-frame.has-video .ph-label{display:none}
+
+/* ---------- Reseñas (columnas verticales animadas) ---------- */
+.reviews{padding:clamp(6rem,12vw,9rem) 0;background:var(--ink);border-top:1px solid var(--line)}
+.reviews-head{text-align:center;max-width:600px;margin:0 auto 3rem}
+.reviews-head .kicker{justify-content:center}
+.reviews-head .kicker::after{content:"";width:42px;height:1px;background:var(--gold)}
+.reviews-head h2{font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;margin-top:1rem}
+.rating-badge{
+  display:inline-flex;align-items:center;gap:.9rem;margin-top:1.4rem;
+  padding:.7rem 1.4rem;border:1px solid var(--line);background:var(--panel);
+}
+.rating-badge .score{font-family:var(--font-display);font-size:1.7rem;color:var(--gold-light);line-height:1}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:16px;height:16px;fill:var(--gold)}
+.rating-badge .sub{color:var(--muted);font-size:.78rem;text-align:left;line-height:1.3}
+.rating-badge .sub a{color:var(--gold-light);border-bottom:1px solid var(--line)}
+.testi-cols{
+  display:flex;justify-content:center;gap:1.2rem;
+  max-height:600px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+.testi-col{display:none}
+.testi-col.col-1{display:block}
+@media (min-width:760px){.testi-col.col-2{display:block}}
+@media (min-width:1080px){.testi-col.col-3{display:block}}
+.testi-track{
+  display:flex;flex-direction:column;gap:1.2rem;padding-bottom:1.2rem;
+  animation:testi-scroll var(--dur,16s) linear infinite;will-change:transform;
+}
+.testi-cols:hover .testi-track{animation-play-state:paused}
+@keyframes testi-scroll{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .testi-track{animation:none}
+  .testi-cols{max-height:none;mask-image:none;-webkit-mask-image:none}
+  .testi-track .dup{display:none}
+}
+.testi-card{
+  width:min(320px,82vw);background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:1.8rem;box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+.testi-card p{color:var(--cream);font-size:.95rem}
+.testi-svc{display:inline-block;margin-top:.9rem;padding:.25rem .7rem;border:1px solid var(--line);font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.testi-who{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.05rem;letter-spacing:.05em;
+  background:linear-gradient(145deg,#3c3220,#191510);color:var(--gold-light);
+  border:1px solid var(--line);
+}
+.testi-who .name{font-weight:700;font-size:.9rem;line-height:1.2}
+.testi-who .src{color:var(--muted);font-size:.74rem;display:flex;align-items:center;gap:.35rem}
+.testi-who .src .stars svg{width:11px;height:11px}
+
+/* ---------- Botón Liquid Glass ---------- */
+.btn-glass{
+  border:none;border-radius:999px;isolation:isolate;overflow:hidden;
+  color:#fff;background:rgba(255,255,255,.07);
+  backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);
+  box-shadow:
+    inset 1px 1px 1px -0.5px rgba(255,255,255,.6),
+    inset -1px -1px 1px -0.5px rgba(255,255,255,.55),
+    inset 0 0 6px 4px rgba(255,255,255,.10),
+    0 2px 8px rgba(0,0,0,.45);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s;
+}
+.btn-glass:hover,.btn-glass:focus-visible{
+  background:rgba(201,154,75,.3);color:#fff;transform:scale(1.05);
+}
+.btn-glass:active{transform:scale(.98)}
+
+/* ---------- Redes sociales ---------- */
+.socials{display:flex;gap:1rem;margin-top:2.2rem}
+.socials a{
+  width:48px;height:48px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .25s,background .25s,transform .15s;
+}
+.socials a svg{width:20px;height:20px;fill:var(--cream)}
+.socials a svg.ig{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linejoin:round}
+.socials a:hover{border-color:var(--gold);background:rgba(201,154,75,.12)}
+.socials a:active{transform:scale(.94)}
+
+/* ---------- Contacto ---------- */
+.contact{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%,rgba(201,154,75,.12),transparent 60%),
+    var(--ink);
+  border-top:1px solid var(--line);
+  padding:clamp(6rem,12vw,9rem) 0;
+}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:start}
+.contact h2{font-family:var(--font-display);font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin-top:1rem}
+.contact-script{font-family:var(--font-script);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold-light)}
+.contact-list{list-style:none;margin-top:2.5rem;display:grid;gap:1.4rem}
+.contact-list li{display:flex;gap:1.1rem;align-items:flex-start}
+.contact-list svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:none;margin-top:.2rem}
+.contact-list .label{font-size:.7rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.2rem}
+.contact-list a{border-bottom:1px solid transparent;transition:border-color .25s}
+.contact-list a:hover{border-color:var(--gold)}
+.phone-big{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.06em}
+.contact-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem}
+.contact-card{
+  background:var(--panel);border:1px solid var(--line);padding:2.4rem;
+}
+.contact-card h3{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.05em}
+.contact-card p{color:var(--muted);margin-top:.8rem;font-size:.95rem}
+.contact-card .perk{
+  display:flex;align-items:center;gap:.9rem;margin-top:1.4rem;
+  padding-top:1.4rem;border-top:1px solid var(--line);
+}
+.contact-card .perk svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;flex:none}
+.contact-card .perk span{font-size:.9rem;color:var(--cream)}
+
+/* ---------- Footer ---------- */
+.footer{
+  border-top:1px solid var(--line);padding:2.2rem 0;
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center;
+}
+.footer .nav-logo{font-size:2.4rem}
+.footer p{color:var(--muted);font-size:.78rem;letter-spacing:.12em}
+
+/* ---------- Reveal base (JS añade movimiento) ---------- */
+.reveal{opacity:0}
+.no-js .reveal,[data-motion="off"] .reveal{opacity:1}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .nav-links{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  .scroll-hint span{animation:none}
+  .reveal{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#inicio" aria-label="Millas Barber Club — inicio"><img class="logo-img" src="assets/logo.png" alt="Millas Barber Club"></a>
+  <nav class="nav-links" aria-label="Navegación principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#promo">Miércoles</a>
+    <a href="#galeria">Galería</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn" href="https://wa.me/528345473282" target="_blank" rel="noopener">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Reservar
+  </a>
+</header>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="inicio">
+  <p class="hero-kicker reveal" data-anim="fade-down">Barbería · Cumbres · Monterrey</p>
+  <h1 class="hero-title chrome-text reveal" data-anim="hero">MILLAS</h1>
+  <p class="hero-script reveal" data-anim="fade-up">Barber Club</p>
+  <p class="hero-sub reveal" data-anim="fade-up">
+    La barba está incluida en el corte. Sin importar tu sexo,
+    todos los miércoles la barba es <strong class="gold">GRATIS</strong>.
+  </p>
+  <div class="hero-ctas reveal" data-anim="fade-up">
+    <a class="btn btn-glass" href="https://wa.me/528345473282" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn" href="#servicios">Ver servicios</a>
+  </div>
+  <p class="hero-sub reveal" data-anim="fade-up" style="margin-top:1.4rem;font-size:.82rem;letter-spacing:.25em;text-transform:uppercase">
+    Lunes a Domingo · 11 am – 8 pm
+  </p>
+  <div class="scroll-hint" aria-hidden="true">Scroll<span></span></div>
+</section>
+
+<!-- ======================= MARQUEE ======================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">
+      Todos los miércoles la barba <em>GRATIS</em>
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+      La barba está incluida en el corte
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+      Parches de hidrogel incluidos
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+    </span>
+    <span class="marquee-item">
+      Todos los miércoles la barba <em>GRATIS</em>
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+      La barba está incluida en el corte
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+      Parches de hidrogel incluidos
+      <svg viewBox="0 0 24 24"><path d="M9.64 7.64A3 3 0 1 0 7 12a2.9 2.9 0 0 0 1.13-.23L10 13.5l-1.87 1.73A2.9 2.9 0 0 0 7 15a3 3 0 1 0 2.64 1.64L12 14.5l6.5 6 1.5-1.5L9.64 7.64zM7 10a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm0 8a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm5-5.5L18.5 5 20 6.5l-6.5 6z"/></svg>
+    </span>
+  </div>
+</div>
+
+<!-- ======================= MANIFIESTO ======================= -->
+<section class="manifesto">
+  <div class="wrap">
+    <p class="kicker reveal" data-anim="fade-up">El club</p>
+    <h2 id="manifesto-title">
+      <span class="line"><span>Más que un corte,</span></span>
+      <span class="line"><span>una <span class="gold">experiencia</span></span></span>
+      <span class="line"><span>de barbería.</span></span>
+    </h2>
+    <p class="reveal" data-anim="fade-up">
+      En Millas Barber Club cuidamos cada detalle: tu corte, tu barba con navaja
+      y hasta parches de hidrogel para que salgas renovado. Ven a conocernos en
+      Cumbres, Monterrey.
+    </p>
+  </div>
+</section>
+
+<!-- ======================= SERVICIOS ======================= -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <p class="kicker reveal" data-anim="fade-up">Servicios</p>
+        <h2 class="reveal" data-anim="fade-up">Lo que hacemos</h2>
+      </div>
+      <a class="btn reveal" data-anim="fade-up" href="https://wa.me/528345473282" target="_blank" rel="noopener">Pregunta precios</a>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal" data-anim="card">
+        <span class="service-num">01</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></svg>
+        <h3>Corte de cabello</h3>
+        <p>Cortes clásicos y modernos: fade, texturizado, lo que tu estilo pida.</p>
+        <span class="service-tag">Barba incluida en el corte</span>
+      </article>
+      <article class="service-card reveal" data-anim="card">
+        <span class="service-num">02</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c2-1 4-1 6 0s4 1 6 0 3-1 4 0"/><path d="M7 14v2a5 5 0 0 0 10 0v-2"/><path d="M12 3v7"/></svg>
+        <h3>Barba &amp; navaja</h3>
+        <p>Perfilado y arreglo de barba con navaja, al estilo de barbería tradicional.</p>
+        <span class="service-tag">Miércoles GRATIS</span>
+      </article>
+      <article class="service-card reveal" data-anim="card">
+        <span class="service-num">03</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 10c.5-.8 1.5-.8 2 0M13.5 10c.5-.8 1.5-.8 2 0M8.5 14.5c2 1.5 5 1.5 7 0"/></svg>
+        <h3>Ritual Millas</h3>
+        <p>Relájate mientras te atendemos: parches de hidrogel incluidos en tu corte.</p>
+        <span class="service-tag">Incluido sin costo</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROMO MIÉRCOLES ======================= -->
+<section class="promo" id="promo">
+  <div class="wrap promo-grid">
+    <div class="promo-copy">
+      <p class="kicker">La promo de la casa</p>
+      <h2 class="promo-head">Todos los miércoles,<br><span class="gold">la barba gratis</span></h2>
+      <p class="promo-text">Sin importar tu sexo. Y cualquier otro día, la barba va <strong>incluida en tu corte</strong> — sin cobrarte de más.</p>
+      <a class="btn btn-solid" href="https://wa.me/528345473282" target="_blank" rel="noopener">Reserva tu miércoles</a>
+    </div>
+    <figure class="promo-poster">
+      <img src="assets/galeria-3.jpg" alt="Promoción Millas Barber Club: todos los miércoles la barba gratis, incluida en el corte" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= GALERÍA ======================= -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="gallery-head">
+      <p class="kicker reveal" data-anim="fade-up">Galería</p>
+      <h2 class="reveal" data-anim="fade-up">Trabajo real, clientes reales</h2>
+    </div>
+    <div class="gallery-grid gallery-grid--duo">
+      <figure class="shot reveal has-img" data-anim="card">
+        <img src="assets/galeria-1.jpg" alt="Corte con barba perfilada en Millas Barber Club" loading="lazy" onerror="this.closest('.shot').remove()">
+        <figcaption>Corte + barba</figcaption>
+      </figure>
+      <figure class="shot reveal has-img" data-anim="card">
+        <img src="assets/galeria-2.jpg" alt="Fade con barba definida en Millas Barber Club" loading="lazy" onerror="this.closest('.shot').remove()">
+        <figcaption>Fade + barba</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VÍDEOS ======================= -->
+<section class="videos" id="videos">
+  <div class="wrap">
+    <div class="gallery-head" style="text-align:center">
+      <p class="kicker reveal" data-anim="fade-up" style="justify-content:center">En acción</p>
+      <h2 class="reveal" data-anim="fade-up" style="font-family:var(--font-display);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1;margin-top:1rem">Millas en movimiento</h2>
+    </div>
+    <div class="videos-grid">
+      <div class="video-frame reveal has-video" data-anim="card">
+        <video src="assets/video-1.mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+      <div class="video-frame reveal has-video" data-anim="card">
+        <video src="assets/video-2.mp4" autoplay muted loop playsinline preload="auto"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RESEÑAS ======================= -->
+<section class="reviews" id="resenas">
+  <div class="wrap">
+    <div class="reviews-head">
+      <p class="kicker reveal" data-anim="fade-up">Reseñas</p>
+      <h2 class="reveal" data-anim="fade-up">Lo que dice el club</h2>
+      <div class="rating-badge reveal" data-anim="fade-up">
+        <span class="score">5,0</span>
+        <span class="stars" aria-label="5 de 5 estrellas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        </span>
+        <span class="sub">7 reseñas en Google<br><a href="https://maps.app.goo.gl/GWvAZWa4sQPksK6d6" target="_blank" rel="noopener">Ver en Maps</a></span>
+      </div>
+    </div>
+
+    <div class="testi-cols">
+      <!-- Columna 1 -->
+      <div class="testi-col col-1">
+        <div class="testi-track" style="--dur:18s">
+          <article class="testi-card">
+            <p>Me atendió Emilio, 100% recomendado. La mejor barbería.</p>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">GF</span>
+              <div><div class="name">Gabriel Ferrer</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <article class="testi-card">
+            <p>Servicio de calidad desde que llegas, me agradó mucho su personal.</p>
+            <span class="testi-svc">Corte con tijeras · Barba</span>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">Q</span>
+              <div><div class="name">Quetzalcoatl</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <article class="testi-card">
+            <p>Me atendió el parce 😉, atención y corte 10/10…</p>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">GJ</span>
+              <div><div class="name">Gerardo Jiménez</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <div class="dup" aria-hidden="true">
+            <article class="testi-card">
+              <p>Me atendió Emilio, 100% recomendado. La mejor barbería.</p>
+              <div class="testi-who">
+                <span class="avatar">GF</span>
+                <div><div class="name">Gabriel Ferrer</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+            <article class="testi-card" style="margin-top:1.2rem">
+              <p>Servicio de calidad desde que llegas, me agradó mucho su personal.</p>
+              <span class="testi-svc">Corte con tijeras · Barba</span>
+              <div class="testi-who">
+                <span class="avatar">Q</span>
+                <div><div class="name">Quetzalcoatl</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+            <article class="testi-card" style="margin-top:1.2rem">
+              <p>Me atendió el parce 😉, atención y corte 10/10…</p>
+              <div class="testi-who">
+                <span class="avatar">GJ</span>
+                <div><div class="name">Gerardo Jiménez</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <!-- Columna 2 -->
+      <div class="testi-col col-2">
+        <div class="testi-track" style="--dur:23s">
+          <article class="testi-card">
+            <p>Excelente servicio y ambiente.</p>
+            <span class="testi-svc">Cortes infantiles</span>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">GM</span>
+              <div><div class="name">Gabriela Morales</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <article class="testi-card">
+            <p>Súper recomendada. Excelentes cortes y servicio profesional. Me encantó.</p>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">HV</span>
+              <div><div class="name">Heber Vargas</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <div class="dup" aria-hidden="true">
+            <article class="testi-card">
+              <p>Excelente servicio y ambiente.</p>
+              <span class="testi-svc">Cortes infantiles</span>
+              <div class="testi-who">
+                <span class="avatar">GM</span>
+                <div><div class="name">Gabriela Morales</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+            <article class="testi-card" style="margin-top:1.2rem">
+              <p>Súper recomendada. Excelentes cortes y servicio profesional. Me encantó.</p>
+              <div class="testi-who">
+                <span class="avatar">HV</span>
+                <div><div class="name">Heber Vargas</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <!-- Columna 3 -->
+      <div class="testi-col col-3">
+        <div class="testi-track" style="--dur:20s">
+          <article class="testi-card">
+            <p>La mejor barbería de la zona.</p>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">KE</span>
+              <div><div class="name">Kart Evolution</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <article class="testi-card">
+            <p>Buenos cortes.</p>
+            <div class="testi-who">
+              <span class="avatar" aria-hidden="true">JE</span>
+              <div><div class="name">Jorge Escamilla</div><div class="src"><span class="stars"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>Reseña de Google</div></div>
+            </div>
+          </article>
+          <div class="dup" aria-hidden="true">
+            <article class="testi-card">
+              <p>La mejor barbería de la zona.</p>
+              <div class="testi-who">
+                <span class="avatar">KE</span>
+                <div><div class="name">Kart Evolution</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+            <article class="testi-card" style="margin-top:1.2rem">
+              <p>Buenos cortes.</p>
+              <div class="testi-who">
+                <span class="avatar">JE</span>
+                <div><div class="name">Jorge Escamilla</div><div class="src">Reseña de Google</div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPERIENCIA (foto grande) ======================= -->
+<section class="feature" id="experiencia">
+  <div class="wrap feature-grid">
+    <figure class="feature-img reveal" data-anim="card">
+      <img src="assets/galeria-4.jpg" alt="Barbero de Millas trabajando con parches de hidrogel incluidos en el corte" loading="lazy">
+    </figure>
+    <div class="feature-copy">
+      <p class="kicker reveal" data-anim="fade-up">La experiencia Millas</p>
+      <h2 class="reveal" data-anim="fade-up">Tu corte incluye<br><span class="gold">más de lo que crees</span></h2>
+      <ul class="feature-perks">
+        <li class="reveal" data-anim="fade-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>La barba, incluida en el corte</li>
+        <li class="reveal" data-anim="fade-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Parches de hidrogel sin costo</li>
+        <li class="reveal" data-anim="fade-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Miércoles: la barba gratis</li>
+      </ul>
+      <a class="btn btn-solid reveal" data-anim="fade-up" href="https://wa.me/528345473282" target="_blank" rel="noopener">Reserva por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACTO ======================= -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker reveal" data-anim="fade-up">Contacto</p>
+      <h2 class="reveal" data-anim="fade-up">Te esperamos<br>en el club</h2>
+      <p class="contact-script reveal" data-anim="fade-up">Visítanos</p>
+      <ul class="contact-list">
+        <li class="reveal" data-anim="fade-up">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>
+            <span class="label">Contáctanos</span>
+            <a class="phone-big" href="tel:+528345473282">83 4547 3282</a>
+          </div>
+        </li>
+        <li class="reveal" data-anim="fade-up">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <span class="label">Visítanos</span>
+            <a href="https://maps.app.goo.gl/GWvAZWa4sQPksK6d6" target="_blank" rel="noopener">
+              1a Avenida 1495, Cumbres 2o. Sector Secc C,<br>64610 Monterrey, N.L.
+            </a>
+          </div>
+        </li>
+        <li class="reveal" data-anim="fade-up">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div>
+            <span class="label">Horario</span>
+            Lunes a Domingo · 11:00 am – 8:00 pm
+          </div>
+        </li>
+      </ul>
+      <div class="contact-ctas">
+        <a class="btn btn-solid reveal" data-anim="fade-up" href="https://wa.me/528345473282" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn reveal" data-anim="fade-up" href="https://maps.app.goo.gl/GWvAZWa4sQPksK6d6" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="socials reveal" data-anim="fade-up">
+        <a href="https://www.instagram.com/millasbarberclub/" target="_blank" rel="noopener" aria-label="Instagram de Millas Barber Club">
+          <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@millasbarberclub" target="_blank" rel="noopener" aria-label="TikTok de Millas Barber Club">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-2.95v13.36a2.8 2.8 0 1 1-2.8-2.8c.2 0 .4.02.59.06V9.6a5.9 5.9 0 0 0-.59-.03 5.78 5.78 0 1 0 5.78 5.78V8.7a7.4 7.4 0 0 0 4.32 1.38V7.13A4.42 4.42 0 0 1 16.6 2z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61590107462129" target="_blank" rel="noopener" aria-label="Facebook de Millas Barber Club">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.52l.38-2.93H13.5V8.7c0-.85.24-1.43 1.45-1.43h1.55V4.65c-.27-.04-1.19-.12-2.26-.12-2.24 0-3.77 1.37-3.77 3.88v2.16H8v2.93h2.47V21h3.03z"/></svg>
+        </a>
+      </div>
+    </div>
+    <aside class="contact-card reveal" data-anim="card">
+      <h3>¿Por qué Millas?</h3>
+      <p>Porque aquí la barba no se cobra aparte: está incluida en tu corte. Y los miércoles, la barba sola es gratis.</p>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></svg>
+        <span>La barba está incluida en el corte</span>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10z"/></svg>
+        <span>Miércoles: la barba GRATIS</span>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 10c.5-.8 1.5-.8 2 0M13.5 10c.5-.8 1.5-.8 2 0M8.5 14.5c2 1.5 5 1.5 7 0"/></svg>
+        <span>Parches de hidrogel incluidos en tu corte</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <img class="footer-logo" src="assets/logo.png" alt="Millas Barber Club">
+  <div class="socials" style="margin-top:.4rem">
+    <a href="https://www.instagram.com/millasbarberclub/" target="_blank" rel="noopener" aria-label="Instagram de Millas Barber Club">
+      <svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@millasbarberclub" target="_blank" rel="noopener" aria-label="TikTok de Millas Barber Club">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-2.95v13.36a2.8 2.8 0 1 1-2.8-2.8c.2 0 .4.02.59.06V9.6a5.9 5.9 0 0 0-.59-.03 5.78 5.78 0 1 0 5.78 5.78V8.7a7.4 7.4 0 0 0 4.32 1.38V7.13A4.42 4.42 0 0 1 16.6 2z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61590107462129" target="_blank" rel="noopener" aria-label="Facebook de Millas Barber Club">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.52l.38-2.93H13.5V8.7c0-.85.24-1.43 1.45-1.43h1.55V4.65c-.27-.04-1.19-.12-2.26-.12-2.24 0-3.77 1.37-3.77 3.88v2.16H8v2.93h2.47V21h3.03z"/></svg>
+    </a>
+  </div>
+  <p>MILLAS BARBER CLUB · 1A AVENIDA 1495, CUMBRES, MONTERREY · 83 4547 3282 · LUN–DOM 11AM–8PM</p>
+</footer>
+
+<!-- ======================= SCRIPTS ======================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav: fondo al hacer scroll
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if (reduceMotion || typeof gsap === 'undefined') {
+    document.documentElement.setAttribute('data-motion','off');
+    document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity = 1; });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ---- Hero: entrada cinematográfica ----
+  var heroTl = gsap.timeline({defaults:{ease:'power3.out'}});
+  heroTl
+    .fromTo('[data-anim="hero"]',{opacity:0,scale:1.15,y:40},{opacity:1,scale:1,y:0,duration:1.1})
+    .fromTo('[data-anim="fade-down"]',{opacity:0,y:-24},{opacity:1,y:0,duration:.6},'-=.6')
+    .fromTo('.hero [data-anim="fade-up"]',{opacity:0,y:28},{opacity:1,y:0,duration:.6,stagger:.12},'-=.4');
+
+  // Parallax suave del título (sin desaparecer)
+  gsap.to('.hero-title',{
+    yPercent:-8, ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}
+  });
+
+  // ---- Manifiesto: líneas que suben ----
+  gsap.utils.toArray('#manifesto-title .line > span').forEach(function(el,i){
+    gsap.fromTo(el,{yPercent:110},{
+      yPercent:0,duration:.9,ease:'power4.out',delay:i*.08,
+      scrollTrigger:{trigger:'#manifesto-title',start:'top 80%'}
+    });
+  });
+
+  // ---- Reveals genéricos (fade-up / fade-down fuera del hero) ----
+  gsap.utils.toArray('.reveal[data-anim="fade-up"]').forEach(function(el){
+    if (el.closest('.hero')) return;
+    gsap.fromTo(el,{opacity:0,y:32},{
+      opacity:1,y:0,duration:.7,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 85%'}
+    });
+  });
+
+  // ---- Cards con stagger por sección ----
+  gsap.utils.toArray('.services-grid, .gallery-grid, .videos-grid').forEach(function(grid){
+    gsap.fromTo(grid.querySelectorAll('[data-anim="card"]'),
+      {opacity:0,y:44},
+      {opacity:1,y:0,duration:.7,ease:'power3.out',stagger:.1,
+       scrollTrigger:{trigger:grid,start:'top 82%'}}
+    );
+  });
+  gsap.utils.toArray('.contact [data-anim="card"], .feature [data-anim="card"]').forEach(function(el){
+    gsap.fromTo(el,{opacity:0,y:44},{
+      opacity:1,y:0,duration:.7,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 85%'}
+    });
+  });
+
+  // ---- Promo: reveal del texto + parallax del cartel ----
+  gsap.fromTo('.promo-copy > *',{opacity:0,y:30},{
+    opacity:1,y:0,duration:.7,ease:'power3.out',stagger:.1,
+    scrollTrigger:{trigger:'.promo',start:'top 75%'}
+  });
+  gsap.fromTo('.promo-poster',{opacity:0,scale:.94,y:30},{
+    opacity:1,scale:1,y:0,duration:1,ease:'power3.out',
+    scrollTrigger:{trigger:'.promo',start:'top 78%'}
+  });
+})();
+</script>
+</body>
+</html>

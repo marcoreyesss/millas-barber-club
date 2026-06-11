@@ -1,0 +1,39 @@
+MILLAS BARBER CLUB — Web
+========================
+
+Para ver la web: doble clic en  index.html
+
+------------------------------------------------
+TUS VÍDEOS (los 2 que tienes)
+------------------------------------------------
+Copia tus vídeos dentro de la carpeta "assets" y nómbralos así:
+
+   assets\video-1.mp4
+   assets\video-2.mp4
+
+Al recargar la web (F5) aparecerán solos en la sección "Millas en movimiento".
+
+(Opcional efecto Apple) Si guardas uno como  assets\hero.mp4
+y le dices a Claude "quiero el efecto de vídeo con scroll",
+el vídeo avanzará fotograma a fotograma al hacer scroll.
+
+------------------------------------------------
+TUS FOTOS
+------------------------------------------------
+Copia tus fotos en "assets" con estos nombres:
+
+   assets\galeria-1.jpg
+   assets\galeria-2.jpg
+   assets\galeria-3.jpg
+   assets\galeria-4.jpg
+
+------------------------------------------------
+DATOS YA INCLUIDOS EN LA WEB
+------------------------------------------------
+- Tel / WhatsApp: +52 83 4547 3282
+- Dirección: 1a Avenida 1495, Cumbres 2o. Sector Secc C, 64610 Monterrey, N.L.
+- Horario: Lunes a Domingo, 11:00 - 20:00
+- Maps: https://maps.app.goo.gl/GWvAZWa4sQPksK6d6
+- Instagram / TikTok / Facebook: enlazados
+- 7 reseñas reales de Google (5,0 estrellas)
+- Promo: miércoles barba GRATIS · barba incluida en el corte · parches de hidrogel
